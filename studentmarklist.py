@@ -1,51 +1,60 @@
+"""Beginner example: student marks and basic Python functions."""
 
-student_name = "Gokul"
-college = "Bishop Heber College"
+STUDENT_NAME = "Student"
+COLLEGE = "College Name"
+MARKS = [80, 75, 90, 85, 70]
 
-marks = [80, 75, 90, 85, 70]
 
- def display_details():
+def display_details():
+    """Display the sample student's details."""
     print("\n--- STUDENT DETAILS ---")
-    print("Name:", student_name)
-    print("College:", college)
+    print("Name:", STUDENT_NAME)
+    print("College:", COLLEGE)
+
+
 def display_marks():
+    """Display all subject marks."""
     print("\n--- STUDENT MARKS ---")
-    for mark in marks:
-        print(mark)
+    for index, mark in enumerate(MARKS, start=1):
+        print(f"Subject {index}: {mark}")
+
 
 def calculate_total():
-    total = 0
-    for mark in marks:
-        total += mark
-    return total
+    """Return the sum of all marks."""
+    return sum(MARKS)
+
 
 def calculate_average():
-    total = calculate_total()
-    average = total / len(marks)
-    return average
+    """Return the average mark, or zero for an empty list."""
+    return calculate_total() / len(MARKS) if MARKS else 0
+
 
 def highest_mark():
-    return max(marks)
+    """Return the highest mark, or None if no marks exist."""
+    return max(MARKS) if MARKS else None
+
 
 def lowest_mark():
-    return min(marks)
+    """Return the lowest mark, or None if no marks exist."""
+    return min(MARKS) if MARKS else None
+
 
 def check_result():
-    average = calculate_average()
+    """Print pass/fail using an average threshold of 50."""
+    result = "PASS" if calculate_average() >= 50 else "FAIL"
+    print("Result:", result)
 
-    if average >= 50:
-        print("Result: PASS")
-    else:
-        print("Result: FAIL")
 
-display_details()
-display_marks()
+def main():
+    display_details()
+    display_marks()
+    print("\nTotal Marks:", calculate_total())
+    print("Average Marks:", round(calculate_average(), 2))
+    print("Highest Mark:", highest_mark())
+    print("Lowest Mark:", lowest_mark())
+    check_result()
+    print("\nProgram completed successfully!")
 
-print("\nTotal Marks:", calculate_total())
-print("Average Marks:", calculate_average())
-print("Highest Mark:", highest_mark())
-print("Lowest Mark:", lowest_mark())
 
-check_result()
-
-print("\nProgram Completed Successfully!")
+if __name__ == "__main__":
+    main()
